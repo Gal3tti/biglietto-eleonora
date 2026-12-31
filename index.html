@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Per Eleonora</title>
 <style>
-  :root { --bg1:#3a0d14; --bg2:#0d0b12; --msg:#ff8a92; --sub:#9aa3c7; --msgmin:6.4em; color-scheme: dark; }
+  :root { --bg1:#3a0d14; --bg2:#0d0b12; --msg:#ff8a92; --sub:#9aa3c7; --msgmin:7.6em; color-scheme: dark; }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body {
@@ -49,7 +49,7 @@
 <main id="boom" hidden><pre id="boomart" aria-hidden="true"></pre></main>
 <main id="card" hidden>
   <pre id="art" aria-hidden="true"></pre>
-  <h1 id="msg" aria-label="Ele, in palestra e a Verona non ti ferma nessuno. Almeno le tue chiavi, adesso, hanno un freno. ;-)"></h1>
+  <h1 id="msg" aria-label="Ele, nella vita non ti frena nessuno. Ma ho pensato a qualcosa di piccolo, rosso e grintoso che ti accompagnerà ovunque ;-)"></h1>
   <p class="sig" id="sig">Paolo</p>
 </main>
 <script>
@@ -390,8 +390,8 @@ function sceneCaliper() {
   const sc = {
     mat: 0,
     sdf(p, t) {
-      const r = rotY(p, Math.sin(t*0.8)*0.6, Math.sin(t*2.0)*0.03);
-      const q = [r[0] - 0.2, r[1], r[2]];                                     // sposta a destra: l'anello sta a sinistra
+      const r = rotY(p, Math.sin(t*0.8)*0.6, 0.36 + Math.sin(t*2.0)*0.03);
+      const q = [r[0] - 0.47, r[1], r[2]];                                     // sposta a destra: l'anello sta a sinistra
       const x = q[0], y = q[1], z = q[2];
       bd = 1e9; bm = 0;
       let hole = 1e9;
@@ -399,8 +399,11 @@ function sceneCaliper() {
       U(Math.max(extr(sdPoly(x, y, BODY), z, 0.19) - 0.03, -hole), 1);          // corpo con fori
       U(extr(sdPoly(x, y, BAND), z + 0.25, 0.09) - 0.02, 2);                    // fascia centrale
       for (const h of HOLES) U(sdTorusZ(q, [h[0], h[1], -0.23], h[2] + 0.02, 0.028), 4);  // bordo dei fori
-      // anello portachiavi (senza catena) agganciato all'estremità sinistra
-      U(sdTorusZ(q, [-1.86, -0.55, 0], 0.3, 0.06), 3);
+      // catenella e anello portachiavi, appesi all'estremità sinistra
+      U(sdTorusZ(q, [-1.73, -0.71, 0], 0.12, 0.045), 3);
+      U(sdTorusY(q, [-1.87, -0.85, 0], 0.12, 0.045), 3);
+      U(sdTorusZ(q, [-2.01, -0.99, 0], 0.12, 0.045), 3);
+      U(sdTorusZ(q, [-2.21, -1.2, 0], 0.28, 0.06), 3);
       sc.mat = bm; return bd * 0.9;
     },
     color(m) { return { 1: "#c41228", 2: "#ff5260", 3: "#d5dbe8", 4: "#ffc2c7" }[m]; },
@@ -412,9 +415,9 @@ if (typeof module !== "undefined") module.exports = { sceneBow, sceneJiggly, sce
 (function () {
   // === Impostazioni ===
   var NAME = "Eleonora";
-  var MESSAGE = "Ele, in palestra e a Verona non ti ferma nessuno.|\nAlmeno le tue chiavi, adesso, hanno un freno.| ;-)"; // "|" = pausa, "\n" = a capo
+  var MESSAGE = "Ele, nella vita non ti frena nessuno.|\nMa ho pensato a qualcosa di piccolo, rosso e grintoso|\nche ti accompagnerà ovunque ;-)"; // "|" = pausa, "\n" = a capo
   var NOTIFY_EMAIL = "paologaletti00@gmail.com"; // la mail arriva qui quando il biglietto viene aperto
-  var ART = { cols: 60, rows: 32, viewH: 3.9, scene: sceneCaliper };
+  var ART = { cols: 60, rows: 32, viewH: 4.1, scene: sceneCaliper };
   var BOW = { cols: 44, rows: 22, viewH: 3.0 };
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var speed = calm ? 0.3 : 1;
